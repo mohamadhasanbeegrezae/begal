@@ -6,42 +6,74 @@
 <title>بگال | دستیار هوشمند فارسی</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#fff;font-family:Tahoma,sans-serif}
-header{height:65px;background:#111c2e;padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:22px;font-weight:bold;color:#80b7ff}
+body{margin:0;background:#080d18;color:white;font-family:Tahoma,sans-serif}
+header{background:#111c2e;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#80b7ff;font-size:21px;font-weight:bold}
 button{border:0;border-radius:10px;padding:12px 16px;background:#2864e8;color:white;cursor:pointer;font-family:Tahoma}
-main{max-width:850px;margin:auto;padding:18px}
-#welcome{text-align:center;margin:55px 0 25px}
-#welcome h1{color:#80b7ff}
-#status{font-size:13px;color:#80b7ff}
-#chat{padding-bottom:150px}
+main{max-width:850px;margin:auto;padding:16px}
+#welcome{text-align:center;margin:35px 0}
+h1,h2{color:#80b7ff}
+#status{background:#17243a;padding:14px;border-radius:12px;color:#80b7ff;text-align:center;margin:15px 0}
 .msg{padding:14px;margin:12px 0;border-radius:14px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
 .user{background:#1b3153}
 .bot{background:#17243a}
-.msg img{max-width:100%;max-height:250px;border-radius:10px;display:block;margin-top:8px}
-#box{position:fixed;bottom:0;left:0;right:0;background:#111c2e;padding:12px;display:flex;gap:8px;max-width:850px;margin:auto;align-items:center}
-textarea{flex:1;min-width:0;background:#080d18;color:white;border:1px solid #34445e;border-radius:12px;padding:12px;resize:none;font-family:Tahoma;min-height:48px}
+.msg img{max-width:100%;max-height:250px;display:block;margin-top:10px;border-radius:10px}
+#box{position:fixed;bottom:0;left:0;right:0;background:#111c2e;padding:10px;display:flex;gap:7px;align-items:center;max-width:850px;margin:auto}
+textarea{flex:1;min-width:0;background:#080d18;color:white;border:1px solid #34445e;border-radius:12px;padding:12px;font-family:Tahoma;resize:none}
 #photo{display:none}
 #photoLabel{background:#263b5d;padding:13px;border-radius:10px;cursor:pointer}
-#preview{max-width:65px;max-height:55px;border-radius:8px;display:none}
+#preview{width:45px;height:45px;object-fit:cover;border-radius:8px;display:none}
+#plans{display:none;margin:30px 0 150px}
+.plan{background:#17243a;padding:18px;border-radius:14px;margin:12px 0;text-align:center}
+.price{font-size:22px;color:#80b7ff;font-weight:bold}
+#payment{display:none;background:#111c2e;padding:20px;border-radius:15px;margin-top:20px;line-height:2}
+.notice{color:#ffd27a;font-size:13px;line-height:2}
 </style>
 </head>
-<body>
-<header>
+<body><header>
 <div class="logo">بگال | دستیار هوشمند</div>
 <button onclick="newChat()">＋ گفت‌وگوی جدید</button>
 </header><main>
 <section id="welcome">
 <h1>سلام! من بگال هستم 👋</h1>
-<p>چطور می‌تونم کمکت کنم؟</p>
+<p>همراه هوشمند فارسی شما</p>
 <div id="status"></div>
+</section><div id="chat"></div><section id="plans">
+<h2 style="text-align:center">💎 اشتراک ویژه بگال</h2><div class="plan">
+<h3>اشتراک یک‌ماهه</h3>
+<div class="price">۳۰۰,۰۰۰ تومان</div>
+<p>اعتبار ۳۰ روزه</p>
+<button onclick="selectPlan('یک‌ماهه','۳۰۰,۰۰۰ تومان')">انتخاب اشتراک</button>
+</div><div class="plan">
+<h3>اشتراک سه‌ماهه</h3>
+<div class="price">۵۰۰,۰۰۰ تومان</div>
+<p>اعتبار ۹۰ روزه</p>
+<button onclick="selectPlan('سه‌ماهه','۵۰۰,۰۰۰ تومان')">انتخاب اشتراک</button>
+</div><div class="plan">
+<h3>اشتراک یک‌ساله</h3>
+<div class="price">۱,۵۰۰,۰۰۰ تومان</div>
+<p>اعتبار ۳۶۵ روزه</p>
+<button onclick="selectPlan('یک‌ساله','۱,۵۰۰,۰۰۰ تومان')">انتخاب اشتراک</button>
+</div><div id="payment">
+<h2>💳 اطلاعات پرداخت بگال</h2>
+<p id="selectedPlan"></p>
+<p>کارت اول | بانک ملت: اطلاعات کارت مدیریت</p>
+<p>کارت دوم | بانک توسعه تعاون: اطلاعات کارت مدیریت</p>
+<p>👤 نام صاحب حساب: صاحب حساب تأییدشده</p>
+<h3>📩 ارسال رسید پرداخت</h3>
+<p>روبیکا: آیدی پشتیبانی بگال</p>
+<h3>📞 پشتیبانی</h3>
+<p>شماره تماس پشتیبانی</p>
+<p class="notice">
+پس از واریز، تصویر رسید را ارسال کنید. اشتراک پس از بررسی و تأیید مدیریت فعال خواهد شد.
+</p>
+</div>
 </section>
-<div id="chat"></div>
 </main><div id="box">
 <label id="photoLabel" for="photo">📷</label>
 <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
 <img id="preview">
-<textarea id="question" placeholder="پیامت رو بنویس..."></textarea>
+<textarea id="question" rows="1" placeholder="پیامت را بنویس..."></textarea>
 <button id="send" onclick="sendMessage()">ارسال</button>
 </div><script>
 const API="https://begal.onrender.com";
@@ -51,10 +83,17 @@ let messages=[];
 let selectedImage=null;
 
 function updateStatus(){
+const remaining=Math.max(0,LIMIT-used);
 document.getElementById("status").textContent=
-`سؤال رایگان: ${Math.max(0,LIMIT-used)} از ${LIMIT} باقی مانده`;
+"سؤال رایگان باقی‌مانده: "+remaining+" از ۱۰";
+
+if(remaining===0)showPlans();
 }
-updateStatus();
+
+function showPlans(){
+document.getElementById("plans").style.display="block";
+document.getElementById("plans").scrollIntoView({behavior:"smooth"});
+}
 
 function addMessage(text,type,image){
 const div=document.createElement("div");
@@ -66,19 +105,25 @@ img.src=image;
 div.appendChild(img);
 }
 document.getElementById("chat").appendChild(div);
-window.scrollTo(0,document.body.scrollHeight);
+}
+
+function selectPlan(name,price){
+document.getElementById("payment").style.display="block";
+document.getElementById("selectedPlan").textContent=
+"اشتراک انتخاب‌شده: "+name+" | مبلغ: "+price;
+document.getElementById("payment").scrollIntoView({behavior:"smooth"});
 }
 
 document.getElementById("photo").addEventListener("change",e=>{
 const file=e.target.files[0];
 if(!file)return;
 if(file.size>5*1024*1024){
-alert("حجم تصویر نباید بیشتر از ۵ مگابایت باشد");
+alert("حجم تصویر حداکثر ۵ مگابایت است");
 e.target.value="";
 return;
 }
 if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-alert("فرمت تصویر باید JPG یا PNG یا WEBP باشد");
+alert("فرمت تصویر معتبر نیست");
 e.target.value="";
 return;
 }
@@ -94,17 +139,18 @@ const text=input.value.trim();
 if(!text&&!selectedImage)return;
 
 if(used>=LIMIT){
-addMessage("۱۰ سؤال رایگان شما تمام شده است.","bot");
+showPlans();
 return;
 }
 
 const btn=document.getElementById("send");
 btn.disabled=true;
-btn.textContent="...";
-addMessage(text||"تصویر ارسال شد","user",
-selectedImage?URL.createObjectURL(selectedImage):null);
+btn.textContent="در حال ارسال...";
 
 const image=selectedImage;
+let imageURL=image?URL.createObjectURL(image):null;
+addMessage(text||"تصویر ارسال شد","user",imageURL);
+
 input.value="";
 selectedImage=null;
 document.getElementById("photo").value="";
@@ -112,8 +158,9 @@ document.getElementById("preview").style.display="none";
 
 try{
 let content=text;
+
 if(image){
-const dataUrl=await new Promise((resolve,reject)=>{
+const data=await new Promise((resolve,reject)=>{
 const reader=new FileReader();
 reader.onload=()=>resolve(reader.result);
 reader.onerror=reject;
@@ -121,7 +168,7 @@ reader.readAsDataURL(image);
 });
 content=[
 {type:"text",text:text||"این تصویر را بررسی کن"},
-{type:"image_url",image_url:{url:dataUrl}}
+{type:"image_url",image_url:{url:data}}
 ];
 }
 
@@ -133,21 +180,24 @@ headers:{"Content-Type":"application/json"},
 body:JSON.stringify({messages})
 });
 
-if(!response.ok)throw new Error("سرور پاسخ نداد");
+if(!response.ok)throw new Error();
+
 const data=await response.json();
 const answer=data.choices?.[0]?.message?.content;
-if(!answer)throw new Error("پاسخ خالی است");
+if(!answer)throw new Error();
 
 messages.push({role:"assistant",content:answer});
 addMessage(answer,"bot");
+
 used++;
 localStorage.setItem("begal_questions_used_v1",used);
 updateStatus();
 
 }catch(error){
 messages.pop();
-addMessage("ارسال پیام ناموفق بود. لطفاً اتصال سرور را بررسی کن.","bot");
+addMessage("ارتباط با سرور برقرار نشد. دوباره تلاش کن.","bot");
 }
+
 btn.disabled=false;
 btn.textContent="ارسال";
 }
@@ -164,5 +214,7 @@ e.preventDefault();
 sendMessage();
 }
 });
+
+updateStatus();
 </script></body>
 </html>
