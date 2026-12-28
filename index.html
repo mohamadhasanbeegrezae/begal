@@ -1,92 +1,168 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<!DOCTYPE html><html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
 <title>بگال | دستیار هوشمند فارسی</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d18;color:#fff;font-family:Tahoma,sans-serif}
-header{height:65px;background:#111c2e;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#80b7ff}
-button{border:0;border-radius:10px;padding:12px 17px;background:#2864e8;color:white;font-size:14px;cursor:pointer}
-main{max-width:850px;margin:auto;padding:20px}
-#welcome{text-align:center;margin:65px 0 30px}
-#welcome h1{font-size:27px;color:#80b7ff}
-#chat{padding-bottom:120px}
-.msg{padding:15px;margin:12px 0;border-radius:14px;line-height:2;white-space:pre-wrap}
+header{height:65px;background:#111c2e;padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:bold;color:#80b7ff}
+button{border:0;border-radius:10px;padding:12px 16px;background:#2864e8;color:white;cursor:pointer;font-family:Tahoma}
+main{max-width:850px;margin:auto;padding:18px}
+#welcome{text-align:center;margin:55px 0 25px}
+#welcome h1{color:#80b7ff}
+#status{font-size:13px;color:#80b7ff}
+#chat{padding-bottom:150px}
+.msg{padding:14px;margin:12px 0;border-radius:14px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
 .user{background:#1b3153}
 .bot{background:#17243a}
-#box{position:fixed;bottom:0;left:0;right:0;background:#111c2e;padding:12px;display:flex;gap:8px;max-width:850px;margin:auto}
-textarea{flex:1;background:#080d18;color:white;border:1px solid #34445e;border-radius:12px;padding:12px;resize:none;font-family:Tahoma;min-height:48px}
-#status{text-align:center;color:#80b7ff;font-size:13px;margin:10px}
+.msg img{max-width:100%;max-height:250px;border-radius:10px;display:block;margin-top:8px}
+#box{position:fixed;bottom:0;left:0;right:0;background:#111c2e;padding:12px;display:flex;gap:8px;max-width:850px;margin:auto;align-items:center}
+textarea{flex:1;min-width:0;background:#080d18;color:white;border:1px solid #34445e;border-radius:12px;padding:12px;resize:none;font-family:Tahoma;min-height:48px}
+#photo{display:none}
+#photoLabel{background:#263b5d;padding:13px;border-radius:10px;cursor:pointer}
+#preview{max-width:65px;max-height:55px;border-radius:8px;display:none}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">بگال | دستیار هوشمند</div>
 <button onclick="newChat()">＋ گفت‌وگوی جدید</button>
-</header>
-
-<main>
+</header><main>
 <section id="welcome">
 <h1>سلام! من بگال هستم 👋</h1>
 <p>چطور می‌تونم کمکت کنم؟</p>
 <div id="status"></div>
 </section>
 <div id="chat"></div>
-</main>
-
-<div id="box">
+</main><div id="box">
+<label id="photoLabel" for="photo">📷</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<img id="preview">
 <textarea id="question" placeholder="پیامت رو بنویس..."></textarea>
-<button onclick="sendMessage()" id="send">ارسال</button>
-</div>
-
-<script>
+<button id="send" onclick="sendMessage()">ارسال</button>
+</div><script>
 const API="https://begal.onrender.com";
 const LIMIT=10;
 let used=Number(localStorage.getItem("begal_questions_used_v1")||0);
 let messages=[];
+let selectedImage=null;
 
 function updateStatus(){
 document.getElementById("status").textContent=
-`سؤال‌های رایگان استفاده‌شده: ${used} از ${LIMIT}`;
+`سؤال رایگان: ${Math.max(0,LIMIT-used)} از ${LIMIT} باقی مانده`;
 }
 updateStatus();
 
-function addMessage(text,type){
+function addMessage(text,type,image){
 const div=document.createElement("div");
 div.className="msg "+type;
 div.textContent=text;
+if(image){
+const img=document.createElement("img");
+img.src=image;
+div.appendChild(img);
+}
 document.getElementById("chat").appendChild(div);
 window.scrollTo(0,document.body.scrollHeight);
 }
 
+document.getElementById("photo").addEventListener("change",e=>{
+const file=e.target.files[0];
+if(!file)return;
+if(file.size>5*1024*1024){
+alert("حجم تصویر نباید بیشتر از ۵ مگابایت باشد");
+e.target.value="";
+return;
+}
+if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+alert("فرمت تصویر باید JPG یا PNG یا WEBP باشد");
+e.target.value="";
+return;
+}
+selectedImage=file;
+const preview=document.getElementById("preview");
+preview.src=URL.createObjectURL(file);
+preview.style.display="block";
+});
+
 async function sendMessage(){
 const input=document.getElementById("question");
 const text=input.value.trim();
-if(!text)return;
+if(!text&&!selectedImage)return;
 
 if(used>=LIMIT){
-addMessage("سهمیه رایگان شما تمام شده است. برای ادامه استفاده از بگال، با پشتیبانی تماس بگیرید.","bot");
+addMessage("۱۰ سؤال رایگان شما تمام شده است.","bot");
 return;
 }
-
-input.value="";
-addMessage(text,"user");
-messages.push({role:"user",content:text});
 
 const btn=document.getElementById("send");
 btn.disabled=true;
 btn.textContent="...";
+addMessage(text||"تصویر ارسال شد","user",
+selectedImage?URL.createObjectURL(selectedImage):null);
+
+const image=selectedImage;
+input.value="";
+selectedImage=null;
+document.getElementById("photo").value="";
+document.getElementById("preview").style.display="none";
+
 try{
+let content=text;
+if(image){
+const dataUrl=await new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=reject;
+reader.readAsDataURL(image);
+});
+content=[
+{type:"text",text:text||"این تصویر را بررسی کن"},
+{type:"image_url",image_url:{url:dataUrl}}
+];
+}
+
+messages.push({role:"user",content:content});
+
 const response=await fetch(API+"/chat",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({messages})
 });
-if(!response.ok)throw new Error("خطا در ارتباط با سرور");
+
+if(!response.ok)throw new Error("سرور پاسخ نداد");
 const data=await response.json();
-const answer=data.choices?.[0]?.message?.content || "پاسخی دریافت نشد.";
+const answer=data.choices?.[0]?.message?.content;
+if(!answer)throw new Error("پاسخ خالی است");
+
+messages.push({role:"assistant",content:answer});
 addMessage(answer,"bot");
-messages.push({role:"assistant",
+used++;
+localStorage.setItem("begal_questions_used_v1",used);
+updateStatus();
+
+}catch(error){
+messages.pop();
+addMessage("ارسال پیام ناموفق بود. لطفاً اتصال سرور را بررسی کن.","bot");
+}
+btn.disabled=false;
+btn.textContent="ارسال";
+}
+
+function newChat(){
+messages=[];
+document.getElementById("chat").innerHTML="";
+document.getElementById("question").value="";
+}
+
+document.getElementById("question").addEventListener("keydown",e=>{
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();
+sendMessage();
+}
+});
+</script></body>
+</html>
