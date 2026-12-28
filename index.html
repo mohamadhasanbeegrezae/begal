@@ -1,220 +1,198 @@
-<!DOCTYPE html><html lang="fa" dir="rtl">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d18">
 <title>بگال | دستیار هوشمند فارسی</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Tahoma,sans-serif}
-header{background:#111c2e;padding:15px;display:flex;justify-content:space-between;align-items:center}
-.logo{color:#80b7ff;font-size:21px;font-weight:bold}
-button{border:0;border-radius:10px;padding:12px 16px;background:#2864e8;color:white;cursor:pointer;font-family:Tahoma}
-main{max-width:850px;margin:auto;padding:16px}
-#welcome{text-align:center;margin:35px 0}
-h1,h2{color:#80b7ff}
-#status{background:#17243a;padding:14px;border-radius:12px;color:#80b7ff;text-align:center;margin:15px 0}
-.msg{padding:14px;margin:12px 0;border-radius:14px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{background:#1b3153}
-.bot{background:#17243a}
-.msg img{max-width:100%;max-height:250px;display:block;margin-top:10px;border-radius:10px}
-#box{position:fixed;bottom:0;left:0;right:0;background:#111c2e;padding:10px;display:flex;gap:7px;align-items:center;max-width:850px;margin:auto}
-textarea{flex:1;min-width:0;background:#080d18;color:white;border:1px solid #34445e;border-radius:12px;padding:12px;font-family:Tahoma;resize:none}
-#photo{display:none}
-#photoLabel{background:#263b5d;padding:13px;border-radius:10px;cursor:pointer}
-#preview{width:45px;height:45px;object-fit:cover;border-radius:8px;display:none}
-#plans{display:none;margin:30px 0 150px}
-.plan{background:#17243a;padding:18px;border-radius:14px;margin:12px 0;text-align:center}
-.price{font-size:22px;color:#80b7ff;font-weight:bold}
-#payment{display:none;background:#111c2e;padding:20px;border-radius:15px;margin-top:20px;line-height:2}
-.notice{color:#ffd27a;font-size:13px;line-height:2}
+body{
+ margin:0;
+ background:#080d18;
+ color:white;
+ font-family:Tahoma,sans-serif;
+}
+header{
+ background:#111c2e;
+ padding:20px;
+ text-align:center;
+ border-bottom:1px solid #263750;
+}
+header h2{color:#80b7ff;margin:0}
+header p{color:#aab8ca;font-size:13px}
+.container{max-width:750px;margin:auto;padding:15px}
+.status{
+ background:#111c2e;
+ padding:15px;
+ border-radius:12px;
+ text-align:center;
+ margin-bottom:15px;
+}
+#chat{
+ height:48vh;
+ overflow-y:auto;
+ background:#0d1727;
+ padding:12px;
+ border-radius:14px;
+}
+.msg{
+ padding:12px;
+ border-radius:12px;
+ margin:10px 0;
+ line-height:2;
+ white-space:pre-wrap;
+}
+.user{background:#1b3d70;margin-left:30px}
+.bot{background:#17263a;margin-right:30px}
+.inputbox{display:flex;gap:8px;margin-top:12px}
+input[type=text]{
+ flex:1;
+ min-width:0;
+ padding:14px;
+ background:#111c2e;
+ border:1px solid #344963;
+ border-radius:10px;
+ color:white;
+}
+button{
+ background:#2864e8;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:12px 16px;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+.upload{
+ display:block;
+ color:#80b7ff;
+ margin-top:15px;
+}
+#image{display:none}
+#plans{
+ display:none;
+ margin-top:20px;
+ padding:18px;
+ background:#111c2e;
+ border-radius:15px;
+}
+.plan{
+ border:1px solid #344963;
+ border-radius:12px;
+ padding:14px;
+ margin:12px 0;
+}
+.plan h3{color:#80b7ff}
+.price{color:#70e6a1;font-size:20px}
+.payment{
+ margin-top:20px;
+ padding:16px;
+ background:#0d1727;
+ border-radius:12px;
+ line-height:2.2;
+}
+.card{
+ background:#17263a;
+ border-radius:10px;
+ padding:12px;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+}
+.notice{color:#ffcf70;font-size:13px}
+a{color:#80b7ff}
 </style>
 </head>
-<body><header>
-<div class="logo">بگال | دستیار هوشمند</div>
-<button onclick="newChat()">＋ گفت‌وگوی جدید</button>
-</header><main>
-<section id="welcome">
-<h1>سلام! من بگال هستم 👋</h1>
-<p>همراه هوشمند فارسی شما</p>
-<div id="status"></div>
-</section><div id="chat"></div><section id="plans">
-<h2 style="text-align:center">💎 اشتراک ویژه بگال</h2><div class="plan">
-<h3>اشتراک یک‌ماهه</h3>
-<div class="price">۳۰۰,۰۰۰ تومان</div>
-<p>اعتبار ۳۰ روزه</p>
-<button onclick="selectPlan('یک‌ماهه','۳۰۰,۰۰۰ تومان')">انتخاب اشتراک</button>
-</div><div class="plan">
-<h3>اشتراک سه‌ماهه</h3>
-<div class="price">۵۰۰,۰۰۰ تومان</div>
-<p>اعتبار ۹۰ روزه</p>
-<button onclick="selectPlan('سه‌ماهه','۵۰۰,۰۰۰ تومان')">انتخاب اشتراک</button>
-</div><div class="plan">
-<h3>اشتراک یک‌ساله</h3>
-<div class="price">۱,۵۰۰,۰۰۰ تومان</div>
-<p>اعتبار ۳۶۵ روزه</p>
-<button onclick="selectPlan('یک‌ساله','۱,۵۰۰,۰۰۰ تومان')">انتخاب اشتراک</button>
-</div><div id="payment">
-<h2>💳 اطلاعات پرداخت بگال</h2>
-<p id="selectedPlan"></p>
-<pکارت اول | بانک ملت:6104337611209998ت</p>
-<p>کارت دوم | بانک توسعه تعاون: 5029081081078160یت</p>
-<p>👤 نام صاحب حساب: صاحب حساب تأییدشده</p>
-<h3>📩 ارسال رسید پرداخت</h3>
-<p>روبیکا: آیدی پشتیبانی بگال</p>
-<h3>📞 پشتیبانی</h3>
-<p>شماره تماس پشتیبانی</p>
-<p class="notice">
-پس از واریز، تصویر رسید را ارسال کنید. اشتراک پس از بررسی و تأیید مدیریت فعال خواهد شد.
-</p>
+
+<body>
+
+<header>
+<h2>بگال | دستیار هوشمند فارسی</h2>
+<p>بگال | همراه هوشمند شما</p>
+</header>
+
+<div class="container">
+
+<div class="status">
+سؤال رایگان باقی‌مانده:
+<strong id="remaining">۱۰</strong>
 </div>
-</section>
-</main><div id="box">
-<label id="photoLabel" for="photo">📷</label>
-<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
-<img id="preview">
-<textarea id="question" rows="1" placeholder="پیامت را بنویس..."></textarea>
+
+<div id="chat">
+<div class="msg bot">
+سلام! به بگال خوش آمدی. چطور می‌توانم کمکت کنم؟
+</div>
+</div>
+
+<div class="inputbox">
+<input id="message" type="text" placeholder="پیامت را بنویس...">
 <button id="send" onclick="sendMessage()">ارسال</button>
-</div><script>
-const API="https://begal.onrender.com";
-const LIMIT=10;
-let used=Number(localStorage.getItem("begal_questions_used_v1")||0);
-let messages=[];
-let selectedImage=null;
+</div>
 
-function updateStatus(){
-const remaining=Math.max(0,LIMIT-used);
-document.getElementById("status").textContent=
-"سؤال رایگان باقی‌مانده: "+remaining+" از ۱۰";
+<label class="upload">
+📷 انتخاب تصویر
+<input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+</label>
 
-if(remaining===0)showPlans();
-}
+<button onclick="newChat()" style="margin-top:12px;background:#344963">
+گفت‌وگوی جدید
+</button>
 
-function showPlans(){
-document.getElementById("plans").style.display="block";
-document.getElementById("plans").scrollIntoView({behavior:"smooth"});
-}
+<section id="plans">
 
-function addMessage(text,type,image){
-const div=document.createElement("div");
-div.className="msg "+type;
-div.textContent=text;
-if(image){
-const img=document.createElement("img");
-img.src=image;
-div.appendChild(img);
-}
-document.getElementById("chat").appendChild(div);
-}
+<h2>⭐ اشتراک بگال</h2>
+<p>برای ادامه استفاده، یکی از اشتراک‌ها را انتخاب کن.</p>
 
-function selectPlan(name,price){
-document.getElementById("payment").style.display="block";
-document.getElementById("selectedPlan").textContent=
-"اشتراک انتخاب‌شده: "+name+" | مبلغ: "+price;
-document.getElementById("payment").scrollIntoView({behavior:"smooth"});
-}
+<div class="plan">
+<h3>اشتراک یک‌ماهه</h3>
+<div class="price">۳۰۰٬۰۰۰ تومان</div>
+<p>۳۰ روز اعتبار</p>
+</div>
 
-document.getElementById("photo").addEventListener("change",e=>{
-const file=e.target.files[0];
-if(!file)return;
-if(file.size>5*1024*1024){
-alert("حجم تصویر حداکثر ۵ مگابایت است");
-e.target.value="";
-return;
-}
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-alert("فرمت تصویر معتبر نیست");
-e.target.value="";
-return;
-}
-selectedImage=file;
-const preview=document.getElementById("preview");
-preview.src=URL.createObjectURL(file);
-preview.style.display="block";
-});
+<div class="plan">
+<h3>اشتراک سه‌ماهه</h3>
+<div class="price">۵۰۰٬۰۰۰ تومان</div>
+<p>۹۰ روز اعتبار</p>
+</div>
 
-async function sendMessage(){
-const input=document.getElementById("question");
-const text=input.value.trim();
-if(!text&&!selectedImage)return;
+<div class="plan">
+<h3>اشتراک یک‌ساله</h3>
+<div class="price">۱٬۵۰۰٬۰۰۰ تومان</div>
+<p>۳۶۵ روز اعتبار</p>
+</div>
 
-if(used>=LIMIT){
-showPlans();
-return;
-}
+<div class="payment">
 
-const btn=document.getElementById("send");
-btn.disabled=true;
-btn.textContent="در حال ارسال...";
+<h2>💳 اطلاعات پرداخت اشتراک بگال</h2>
 
-const image=selectedImage;
-let imageURL=image?URL.createObjectURL(image):null;
-addMessage(text||"تصویر ارسال شد","user",imageURL);
+<p>لطفاً مبلغ اشتراک انتخاب‌شده را به یکی از کارت‌های زیر واریز کنید:</p>
 
-input.value="";
-selectedImage=null;
-document.getElementById("photo").value="";
-document.getElementById("preview").style.display="none";
+<div class="card">
+<strong>کارت اول6104337611209998 | بانک ملت</strong>
+<p id="card1">شماره کارت اول را اینجا وارد کن</p>
+<button onclick="copyText('card1')">کپی شماره کارت</button>
+</div>
 
-try{
-let content=text;
-
-if(image){
-const data=await new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=reject;
-reader.readAsDataURL(image);
-});
-content=[
-{type:"text",text:text||"این تصویر را بررسی کن"},
-{type:"image_url",image_url:{url:data}}
-];
-}
-
-messages.push({role:"user",content:content});
-
-const response=await fetch(API+"/chat",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({messages})
-});
-
-if(!response.ok)throw new Error();
-
-const data=await response.json();
-const answer=data.choices?.[0]?.message?.content;
-if(!answer)throw new Error();
-
-messages.push({role:"assistant",content:answer});
-addMessage(answer,"bot");
-
-used++;
-localStorage.setItem("begal_questions_used_v1",used);
-updateStatus();
-
-}catch(error){
-messages.pop();
-addMessage("ارتباط با سرور برقرار نشد. دوباره تلاش کن.","bot");
-}
-
-btn.disabled=false;
-btn.textContent="ارسال";
-}
-
-function newChat(){
-messages=[];
-document.getElementById("chat").innerHTML="";
-document.getElementById("question").value="";
-}
-
-document.getElementById("question").addEventListener("keydown",e=>{
-if(e.key==="Enter"&&!e.shiftKey){
-e.preventDefault();
-sendMessage();
-}
-});
-
-updateStatus();
-</script></body>
-</html>
+<div class="card">
+<strong>کارت دوم5029081081078160 | بانک توسعه تعاون</strong>
+<p id="card2">شماره کارت دوم را اینجا وارد کن</p>
+<button onclick="copyText('card2')">کپی شماره کارت</button>
+</div>
+<div class="payment">  
+  <h2>💳 اطلاعات پرداخت اشتراک بگال</h2>    <p>لطفاً مبلغ اشتراک انتخاب‌شده را به یکی از کارت‌های زیر واریز کنید:</p>    <div class="card">  
+    <strong>کارت اول | بانک ملت</strong>  
+    <p>شماره کارت: [شماره کارت اول]</p>  
+  </div>    <div class="card">  
+    <strong>کارت دوم5029081081078160 | بانک توسعه تعاون</strong>  
+    <p>شماره کارت: 6104337611209998[شماره کارت دوم]</p>  
+  </div>    <p>👤 به نام: محمد حسن بیگرضایی</p>    <p>📩 ارسال رسید پرداخت:</p>  
+  <a href="https://rubika.ir/mohamadMBhasan">  
+    روبیکا: @mohamadMBhasan  
+  </a>    <p>📞 پشتیبانی و پیگیری مشکلات:</p>  
+  <p>[شماره تماس]</p>    <p class="notice">  
+    ⚠️ پس از واریز، تصویر رسید را ارسال کنید.  
+    اشتراک شما پس از بررسی و تأیید پرداخت توسط مدیریت بگال فعال خواهد شد.  
+  </p>    <h3>بگال | همراه هوشمند شما</h3>  
+</div>
+<p>👤 به نام: محمدحسن بیگرضایی 
