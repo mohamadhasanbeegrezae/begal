@@ -170,10 +170,11 @@ a{color:#80b7ff}
 
 <input id="message"
 type="text"
-placeholder="پیامت را بنویس..."
-onkeydown="if(event.key==='Enter')sendMessage()">
+placeholder="پیامت را بنویس...">
 
-<button id="send" onclick="sendMessage()">ارسال</button>
+<button id="send" onclick="sendMessage()">
+ارسال
+</button>
 
 </div>
 
@@ -219,12 +220,223 @@ style="margin-top:12px;background:#344963">
 
 <p id="selectedPlan"></p>
 
-<p>اطلاعات پرداخت تأییدشده را از مدیریت دریافت کنید.</p>
+<div class="card">
+<strong>کارت اول | بانک ملت</strong>
+<p class="card-number" id="card1">
+6104337611209998
+</p>
+<button onclick="copyText('card1')">
+کپی شماره کارت اول
+</button>
+</div>
 
-<div class="card
- 6104337611209998
- <div class="card">
-  <strong>کارت دوم | بانک توسعه تعاون</strong>
-  <p>شماره کارت: <span id="card2">شماره کارت تأییدشده</span></p>
-  <button onclick="copyText('card2')">کپی شماره کارت</button>
-</div>5029081081078160
+<div class="card">
+<strong>کارت دوم | بانک توسعه تعاون</strong>
+<p class="card-number" id="card2">
+5029081081078160
+</p>
+<button onclick="copyText('card2')">
+کپی شماره کارت دوم
+</button>
+</div>
+
+<p>به نام: محمد حسن بیگرضایی</p>
+
+<p class="notice">
+پس از پرداخت، رسید را برای مدیریت ارسال کنید.
+پرداخت و فعال‌سازی اشتراک نیازمند تأیید مدیریت است.
+</p>
+
+<p>
+روبیکا:
+<a href="https://rubika.ir/mohamadMBhasan" target="_blank">
+@mohamadMBhasan
+</a>
+</p>
+
+</div>
+</section>
+</div>
+
+<script>
+
+const FREE_LIMIT = 10;
+
+let used = Number(localStorage.getItem("begal_used") || 0);
+let historyMessages = [];
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+const send = document.getElementById("send");
+
+function updateStatus(){
+
+const remaining = Math.max(0, FREE_LIMIT-used);
+
+document.getElementById("remaining").textContent = remaining;
+
+if(remaining === 0){
+document.getElementById("plans").style.display = "block";
+}
+
+}
+
+function addMessage(text,type){
+
+const div = document.createElement("div");
+
+div.className = "msg " + type;
+div.textContent = text;
+
+chat.appendChild(div);
+chat.scrollTop = chat.scrollHeight;
+
+}
+
+async function sendMessage(){
+
+const text = input.value.trim();
+
+if(!text || send.disabled) return;
+
+if(used >= FREE_LIMIT){
+
+document.getElementById("plans").style.display = "block";
+return;
+
+}
+
+addMessage(text,"user");
+
+input.value = "";
+send.disabled = true;
+
+historyMessages.push({
+role:"user",
+content:text
+});
+
+const loading = document.createElement("div");
+
+loading.className = "msg bot";
+loading.textContent = "بگال در حال پاسخ دادن است...";
+
+chat.appendChild(loading);
+
+try{
+
+const response = await fetch("/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+messages:historyMessages
+})
+
+});
+
+const data = await response.json();
+
+if(!response.ok){
+
+throw new Error(data.error || "خطا در ارتباط با سرور");
+
+}
+
+const answer = data?.choices?.[0]?.message?.content;
+
+if(!answer){
+
+throw new Error("پاسخ هوش مصنوعی دریافت نشد.");
+
+}
+
+loading.textContent = answer;
+
+historyMessages.push({
+role:"assistant",
+content:answer
+});
+
+used++;
+
+localStorage.setItem("begal_used",used);
+
+updateStatus();
+
+}catch(error){
+
+loading.textContent = "خطا: " + error.message;
+
+historyMessages.pop();
+
+}finally{
+
+send.disabled = false;
+input.focus();
+
+}
+
+}
+
+function newChat(){
+
+historyMessages = [];
+
+chat.innerHTML =
+'<div class="msg bot">گفت‌وگوی جدید شروع شد. چطور می‌توانم کمکت کنم؟</div>';
+
+}
+
+function showPayment(plan){
+
+document.getElementById("paymentBox").style.display = "block";
+
+document.getElementById("selectedPlan").textContent =
+"اشتراک انتخاب‌شده: " + plan;
+
+document.getElementById("paymentBox").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+async function copyText(id){
+
+const text = document.getElementById(id).textContent.trim();
+
+try{
+
+await navigator.clipboard.writeText(text);
+
+alert("شماره کارت کپی شد ✅");
+
+}catch(error){
+
+alert("کپی خودکار انجام نشد. شماره کارت را دستی کپی کن.");
+
+}
+
+}
+
+input.addEventListener("keydown",function(event){
+
+if(event.key === "Enter"){
+
+event.preventDefault();
+sendMessage();
+
+}
+
+});
+
+updateStatus();
+
+</script>
+
+</body>
+</html>
